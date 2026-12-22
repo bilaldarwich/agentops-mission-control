@@ -1,0 +1,21 @@
+services:
+  mission:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/mission-control.db
+      SEED_DEMO: ${SEED_DEMO:-true}
+      MISSION_CONTROL_TOKEN: ${MISSION_CONTROL_TOKEN:-}
+      TOOL_TRANSPORT: ${TOOL_TRANSPORT:-direct}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_INPUT_USD_PER_MTOK: ${OPENAI_INPUT_USD_PER_MTOK:-}
+      OPENAI_OUTPUT_USD_PER_MTOK: ${OPENAI_OUTPUT_USD_PER_MTOK:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+    volumes:
+      - mission-data:/data
+    restart: unless-stopped
+volumes:
+  mission-data:
